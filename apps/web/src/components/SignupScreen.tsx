@@ -353,8 +353,8 @@ export function SignupScreen({
       <div className="signup-shell">
         <div className="signup-header">
           <div className="signup-header__brand">
-            <img src={kinneyHighlander} alt="Kinney Software Solutions logo" className="signup-header__logo" />
-            <span className="signup-header__company">Kinney Software Solutions LLC</span>
+            <img src={kinneyHighlander} alt="RB-Kinneysoft LLC logo" className="signup-header__logo" />
+            <span className="signup-header__company">RB-Kinneysoft LLC</span>
             <span className="signup-header__product">Reconciliation Platform</span>
           </div>
           <Link to={routePaths.login} className="signup-header__login">

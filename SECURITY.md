@@ -1,6 +1,6 @@
 # Security Policy
 
-Kinney Software Solutions LLC — `reconciliation-platform`
+RB-Kinneysoft LLC — `reconciliation-platform`
 
 This document covers how to report a security vulnerability in this project and
 what to expect afterward. For change-control policy — issues, branches, pull
@@ -104,6 +104,6 @@ branch.
 
 GitHub's SOC 1 Type 2, SOC 2 Type 2, ISO/IEC 27001, ISO/IEC 42001 and PCI DSS
 attestation reports covering the platform hosting this repository are available
-to Kinney Software Solutions LLC under our GitHub Enterprise agreement and can
+to RB-Kinneysoft LLC under our GitHub Enterprise agreement and can
 be provided to customers under NDA on request. These cover GitHub as a
 sub-processor; they are not an attestation of this application.

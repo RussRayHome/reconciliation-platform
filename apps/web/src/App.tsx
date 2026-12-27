@@ -2657,12 +2657,12 @@ function LoginShell({
           <span className="login-brand__logo">
             <img
               src={kinneyHighlander}
-              alt="Kinney Software Solutions logo"
+              alt="RB-Kinneysoft LLC logo"
               className="login-brand__logo-image"
             />
           </span>
           <div>
-            <p className="login-brand__company">Kinney Software Solutions LLC</p>
+            <p className="login-brand__company">RB-Kinneysoft LLC</p>
             <p className="login-brand__product">Reconciliation Platform</p>
           </div>
         </div>
@@ -2756,7 +2756,7 @@ function UserRoleControls({
             src={kinneyHighlander}
             alt="Small Scottish man in a kilt illustration"
           />
-          <p className="hero-brand__company">Kinney Software Solutions LLC</p>
+          <p className="hero-brand__company">RB-Kinneysoft LLC</p>
         </div>
       </div>
       <div className="user-role-shell__meta">

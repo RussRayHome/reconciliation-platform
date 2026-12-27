@@ -1,6 +1,6 @@
 # Contributing to reconciliation-platform
 
-Kinney Software Solutions LLC — change control policy.
+RB-Kinneysoft LLC — change control policy.
 
 ## The rule
 
