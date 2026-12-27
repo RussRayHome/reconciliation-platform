@@ -2,7 +2,10 @@
 
 The reconciliation platform compares bank and GL workbooks, classifies accounting exceptions, and produces an auditor-friendly workbook export with traceable source lineage.
 
-> **Start here:** Analysts and reviewers should begin with `docs/user-quickstart.md`. Developers and maintainers should begin with `docs/developer-setup.md`.
+**Start here**
+
+- Analysts and reviewers can follow the [User quick start](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/user-quickstart.md).
+- Developers and maintainers can follow [Developer setup](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/developer-setup.md). Open pull requests against `dev` as described in [Contributing](https://github.com/RussRayHome/reconciliation-platform/blob/dev/CONTRIBUTING.md).
 
 ## What this repository provides
 
@@ -25,24 +28,11 @@ Use this repo to run reconciliation and review results:
 5. Review summary metrics, probable matches, and exceptions.
 6. Download the workbook export for handoff and audit trail.
 
-Primary docs:
-
-- `docs/user-quickstart.md`
-- `docs/reconciliation-rules.md`
-- `docs/sample-config.md`
-- `docs/api.md`
+See [Reconciliation rules](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/reconciliation-rules.md) for how the platform classifies exceptions and [Sample configuration](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/sample-config.md) for account settings.
 
 ### For developers and maintainers
 
-Use this repo to build, test, and deploy the platform safely.
-
-Primary docs:
-
-- `docs/developer-setup.md`
-- `docs/architecture.md`
-- `docs/local-docker-platform.md`
-- `docs/test-strategy.md`
-- `design/persistence/postgresql-persistence-architecture.md`
+Start with [Architecture](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/architecture.md) and the [API guide](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/api.md). Consult [Local Docker platform](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/local-docker-platform.md) to run the full stack and [Test strategy](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/test-strategy.md) to select checks for your change.
 
 ## Monorepo layout
 
@@ -54,13 +44,12 @@ packages/
   config/       Reconciliation defaults and account overrides
   core/         Parse, normalize, match, classify, summarize, export
   domain/       Shared types and domain contracts
-  persistence/  PostgreSQL lifecycle/read-model stores and migrations
+  persistence/  PostgreSQL lifecycle and read-model stores
+    liquibase/changesets/  PostgreSQL schema migrations
   test-fixtures Shared workbook fixtures used by unit/integration/e2e tests
   ui/           Shared UI models and utilities
 scripts/
   ops/          Deploy, health, preflight, cleanup runbooks
-database/
-   postgresql/   PostgreSQL DDL/bootstrap assets (source-of-truth DB artifacts)
 docs/           Architecture, API, rules, testing, and operations guides
 ```
 
@@ -93,15 +82,19 @@ The repository intentionally uses PostgreSQL only; no MSSQL scaffold is maintain
 
 ### Prerequisites
 
-- Node.js >= 20
+- Node.js from [.nvmrc](https://github.com/RussRayHome/reconciliation-platform/blob/dev/.nvmrc) (currently `26.5.1`). npm enforces the version range in [package.json](https://github.com/RussRayHome/reconciliation-platform/blob/dev/package.json).
 - npm
 - Docker Desktop (for containerized stack and PostgreSQL tests)
 - Optional Python + `openpyxl` for workbook diagnostics scripts
 
 ### Install dependencies
 
+From the repository root, use nvm to select the pinned Node.js version. If you manage Node.js another way, select the same version before running `npm ci`.
+
 ```bash
-npm install
+nvm install
+nvm use
+npm ci
 ```
 
 ### Start local development (API + web)
@@ -142,7 +135,8 @@ Default containerized endpoints (dev is HTTPS-only, using a locally-trusted mkce
 ```bash
 npm run test
 npm run test:postgres
-npm run test:e2e
+npm run test:e2e:functional
+npm run test:e2e:visual:container
 npm run lint
 npm run typecheck
 npm run build
@@ -190,24 +184,24 @@ Important flags:
 
 ### Product and behavior
 
-- `docs/user-quickstart.md`: plain-language runbook for analysts and reviewers.
-- `docs/reconciliation-rules.md`: matching and exception logic currently implemented.
-- `docs/sample-config.md`: account-level configuration levers.
-- `docs/api.md`: endpoint contracts and payload behavior.
+- [User quick start](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/user-quickstart.md) walks through a reconciliation and export.
+- [Reconciliation rules](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/reconciliation-rules.md) explains matching and exception logic.
+- [Sample configuration](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/sample-config.md) shows account-level settings.
+- [API guide](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/api.md) covers endpoint contracts and payloads.
 
 ### Engineering and operations
 
-- `docs/developer-setup.md`: setup, workflows, troubleshooting, and validation.
-- `docs/architecture.md`: system flow, module boundaries, and data movement.
-- `docs/local-docker-platform.md`: container topology and preflight runbooks.
-- `design/persistence/postgresql-persistence-architecture.md`: durable lifecycle model.
-- `docs/test-strategy.md`: unit/integration/e2e and quality-gate strategy.
-- `design/github_design/branch-protection.md`: recommended required checks.
-- `generated/api-reference-generated.md`: generated class and method reference (`docs/class-method-reference.md` is a frozen historical snapshot).
-- `generated/openapi.generated.json`: router-derived route inventory, served at `GET /api/openapi.json`.
-- `docs/architecture.md` §12: architecture conventions (ADR-0020) new code follows.
+- [Developer setup](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/developer-setup.md) covers installation, troubleshooting and validation.
+- [Architecture](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/architecture.md) describes system flow, module boundaries and the conventions in section 12.
+- [Local Docker platform](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/local-docker-platform.md) covers the container layout and preflight checks.
+- [PostgreSQL schema and migrations](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/erd.md) points to the current schema baseline and explains how to apply changesets.
+- [Test strategy](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/test-strategy.md) describes unit, integration and end-to-end checks.
+- [Generated API reference](https://github.com/RussRayHome/reconciliation-platform/blob/dev/generated/api-reference-generated.md) lists classes and methods. The [earlier reference](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/class-method-reference.md) is a historical snapshot.
+- [Generated OpenAPI specification](https://github.com/RussRayHome/reconciliation-platform/blob/dev/generated/openapi.generated.json) lists routes and is available at `GET /api/openapi.json`.
 
 ## Release and change tracking
 
-- `CHANGELOG.md` tracks release-level changes.
-- `RELEASE.md` captures release workflow details.
+- [GitHub Issues](https://github.com/RussRayHome/reconciliation-platform/issues) tracks current work. The [historical review index](https://github.com/RussRayHome/reconciliation-platform/blob/dev/issue_tracker/README.md) maps the original notes to their GitHub issues.
+- [Contributing](https://github.com/RussRayHome/reconciliation-platform/blob/dev/CONTRIBUTING.md) describes the issue and pull request workflow for `dev`, `stage` and `main`.
+- [Changelog](https://github.com/RussRayHome/reconciliation-platform/blob/dev/CHANGELOG.md) records release-level changes.
+- [Release guide](https://github.com/RussRayHome/reconciliation-platform/blob/dev/RELEASE.md) describes the release workflow.
