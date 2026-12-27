@@ -6,15 +6,17 @@ This guide is the practical runbook for local development, validation, and deplo
 
 Install the following before working in the repo:
 
-- Node.js >= 20
+- Node.js from [.nvmrc](https://github.com/RussRayHome/reconciliation-platform/blob/dev/.nvmrc) (currently `26.5.1`). npm enforces the version range in [package.json](https://github.com/RussRayHome/reconciliation-platform/blob/dev/package.json).
 - npm
 - Docker Desktop
 - Git
 - Optional: Python + `openpyxl` for workbook comparison diagnostics
 
-Recommended verification:
+From the repository root, select the pinned version with nvm and verify your tools. If you use another Node.js manager, select the version in `.nvmrc` before running the version checks.
 
 ```bash
+nvm install
+nvm use
 node -v
 npm -v
 docker --version
@@ -23,10 +25,12 @@ docker compose version
 
 ## 2. Install and bootstrap
 
-From the repository root:
+Start changes from `dev` and target `dev` in your pull request. See [Contributing](https://github.com/RussRayHome/reconciliation-platform/blob/dev/CONTRIBUTING.md) for the issue and branch naming requirements.
+
+Run these commands in the repository root.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env
 ```
 
@@ -377,11 +381,11 @@ Before merge:
 2. Run Docker preflight and predeploy checks for deployment-facing changes.
 3. Ensure required branch protection checks pass.
 
-See `design/github_design/branch-protection.md` for recommended required checks.
+See [Contributing](https://github.com/RussRayHome/reconciliation-platform/blob/dev/CONTRIBUTING.md) for the review process and check the pull request on GitHub for required checks.
 
-## 11. Complete root script catalog
+## 11. Root scripts
 
-Source of truth: `package.json` scripts at the repository root.
+See the scripts in [package.json](https://github.com/RussRayHome/reconciliation-platform/blob/dev/package.json) for the complete list.
 
 ### Development and runtime
 
@@ -475,9 +479,9 @@ Source of truth: `package.json` scripts at the repository root.
 
 ## 12. Related docs
 
-- `docs/architecture.md`
-- `docs/api.md`
-- `docs/reconciliation-rules.md`
-- `docs/local-docker-platform.md`
-- `design/persistence/postgresql-persistence-architecture.md`
-- `docs/test-strategy.md`
+- [Architecture](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/architecture.md)
+- [API guide](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/api.md)
+- [Reconciliation rules](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/reconciliation-rules.md)
+- [Local Docker platform](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/local-docker-platform.md)
+- [PostgreSQL schema and migrations](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/erd.md)
+- [Test strategy](https://github.com/RussRayHome/reconciliation-platform/blob/dev/docs/test-strategy.md)
